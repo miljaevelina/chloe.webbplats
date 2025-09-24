@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+     <head>
+     <meta charset="utf-8">
+     <title>CHLOE</title>
+     <style>
+          header { 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-image: url(gullig.chloe.png);
+        background-size: cover;
+        background-position: center;
+        padding: 70px;
+        color: white;
+        border-radius: 40px;
+        box-shadow: 15px 15px 20px rgba(0,0,0,0.4);
+     }
+     header h1 { 
+        margin: 0 0 10px 0;
+        font-size: 2em;
+     }   
+        body { font-family: 'Courier New', Courier, monospace; }
+        header, footer { background-color: saddlebrown; }
+            nav ul {list-style: none; padding: 0; display: flex; justify-content: center; gap: 20px; }
+            nav a { text-decoration: none; color: white;}
+            nav a:hover { color:saddlebrown; }
+            main { padding: 20px; text-align: center; }
+            table { width: 50%; margin: auto; border-collapse: collapse; }
+            table, th, td { border: 1px solid #333; }
+            th, td { padding: 10px; text-align: center; }
+            footer {
+                background-color: saddlebrown;
+                color: white;
+                text-align: center;
+                }
+                img {
+                    border-radius: 40px;
+               
+     </style>
+     </head>
+    <body>
+        <header>
+            <h1>HUNDEN CHLOES LIV</h1>
+            <nav>
+                <ul>
+                    <li><a href="HEM.HTML">HEM</a></li>
+                    <li><a href="OMMIG.HTML">OM MIG</a></li>
+                    <li><a href="OSKARLOGG.HTML">BLOGG</a></li>
+                </ul>
+            </nav>
+            <div id="klocka" style="font-size: 24px; margin-top: 20px; color: white;"></div>
+        </header>
+        <main>
+            <h1>CHLOE</h1>
+             <img src="bild_chloe.jpg.png" width="500" height="659"/>
+            <h3>FAVORITMAT</h3>
+            <table>
+                <tr><th>Torrfoder</th></tr>
+                <tr><th>Leverpastej</th></tr>
+                <tr><th>Morot</th></tr>
+            </table>
+            <h3>DAGSSCHEMA</h3>
+            <table>
+                <tr>
+                    <tr><th>Frukost</th></tr>
+                    <tr><th>Promenad</th></tr>
+                    <tr><th>Lek&Bus</th></tr>
+                   <tr><th>Lunch</th></tr>
+                    <tr><th>Promenad</th></tr>
+                    <tr><th>Vilopaus</th></tr>
+                    <tr><th>Middag</th></tr>
+
+                </tr>
+            </table>
+            <footer>
+            <p>WEBBPLATSEN ENDAST TILL CHLOES KOMPISAR</p>
+        </footer>
+        </main>
+        <script>
+function visaKlocka() {
+    const nu = new Date();
+    let timmar = nu.getHours();
+    let minuter = nu.getMinutes();
+
+
+    timmar = timmar < 10 ? "0" + timmar : timmar;
+    minuter = minuter < 10 ? "0" + minuter : minuter;
+   
+
+    const tid = timmar + ":" + minuter;
+    const veckodagar = ["SÖNDAG","MÅNDAG","TISDAG","ONSDAG","TORSDAG","FREDAG","LÖRDAG"];
+    const dag = veckodagar[nu.getDay()];
+
+    document.getElementById("klocka").innerHTML = tid + "<br>" + dag;
+}
+setInterval(visaKlocka, 60000);
+visaKlocka();
+</script>
+    </body>    
+</html>
